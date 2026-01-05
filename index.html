@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amisha vs Krishanu: The Final Reckoning</title>
+
+<style>
+    :root {
+        --ground: #1a1a1a;
+        --sky: #0f0c29;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+        overflow: hidden;
+        font-family: Impact, sans-serif;
+    }
+
+    #stage {
+        position: relative;
+        width: 800px;
+        height: 400px;
+        background: rgba(0,0,0,0.35);
+        border-bottom: 4px solid #fff;
+        perspective: 1000px;
+        overflow: visible;
+    }
+
+    /* ================= CHARACTER BASE ================= */
+    .character {
+        position: absolute;
+        bottom: 0;
+        width: 80px;
+        height: 160px;
+        transition: transform 0.1s;
+        z-index: 10;
+    }
+
+    .head {
+        position: absolute;
+        top: 0;
+        left: 15px;
+        width: 50px;
+        height: 50px;
+        background: #ffdbac;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        z-index: 20;
+    }
+
+    .torso {
+        position: absolute;
+        top: 50px;
+        left: 20px;
+        width: 40px;
+        height: 60px;
+        border-radius: 10px;
+    }
+
+    .arm {
+        position: absolute;
+        top: 55px;
+        width: 40px;
+        height: 12px;
+        background: #ffdbac;
+        transform-origin: left center;
+    }
+
+    /* ================= NAME LABEL ================= */
+    .name-label {
+        position: absolute;
+        top: -55px;
+        width: 100%;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffffff;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px #000, 0 0 20px #000;
+        z-index: 9999;
+    }
+
+    /* ================= CHARACTERS ================= */
+    #amisha {
+        left: 150px;
+        animation: amisha-logic 8s infinite;
+    }
+
+    #krishanu {
+        right: 150px;
+        animation: krishanu-logic 8s infinite;
+    }
+
+    #amisha .torso { background: #e91e63; }
+    #krishanu .torso { background: #2196f3; }
+
+    /* ================= COMBAT ANIMATIONS ================= */
+    @keyframes amisha-logic {
+        0% { transform: translateX(0); opacity: 1; }
+        10% { transform: translateX(50px); }
+        15% { transform: translateX(50px) rotate(-5deg); }
+        20% { transform: translateX(0); }
+        45% {
+            transform: scaleY(0.1) rotate(90deg) translate(100px,150px);
+            opacity: 0;
+        }
+        100% { opacity: 0; }
+    }
+
+    @keyframes krishanu-logic {
+        0%, 20% { transform: translateX(0); }
+        25% { transform: translateX(-150px); }
+        30% { transform: translateX(-150px) scale(1.2); }
+        35% { transform: translateX(-180px); }
+        100% { transform: translateX(-180px); }
+    }
+
+    /* ================= HEAD FLY OFF ================= */
+    #amisha .head {
+        animation: amisha-head-death 8s infinite;
+    }
+
+    @keyframes amisha-head-death {
+        0%, 34% { transform: translate(0,0) rotate(0); opacity: 1; }
+        35% { transform: translate(300px,-200px) rotate(1000deg); }
+        100% { transform: translate(300px,500px) rotate(1000deg); opacity: 0; }
+    }
+
+    /* ================= SCREEN FLASH ================= */
+    .hit-flash {
+        position: fixed;
+        inset: 0;
+        background: white;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5000;
+        animation: flash-anim 8s infinite;
+    }
+
+    @keyframes flash-anim {
+        34% { opacity: 0; }
+        35% { opacity: 0.85; }
+        37% { opacity: 0; }
+    }
+
+    /* ================= FATALITY TEXT ================= */
+    .slow-mo-text {
+        position: fixed;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 80px;
+        color: #ff0000;
+        text-transform: uppercase;
+        letter-spacing: 10px;
+        text-shadow:
+            0 0 10px #000,
+            0 0 30px #000,
+            0 0 60px red;
+        opacity: 0;
+        z-index: 10000;
+        pointer-events: none;
+        animation: text-pop 8s infinite;
+    }
+
+    .slow-mo-text span {
+        font-size: 32px;
+        color: gold;
+        text-shadow: 0 0 10px #000, 0 0 20px gold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    @keyframes text-pop {
+        30% { opacity: 0; transform: scale(4); }
+        35% { opacity: 1; transform: scale(1.5); }
+        40%, 80% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="hit-flash"></div>
+
+<div class="slow-mo-text">
+    Fatality
+    <span>Krishanu Wins</span>
+</div>
+
+<div id="stage">
+
+    <div id="amisha" class="character">
+        <div class="name-label">AMISHA</div>
+        <div class="head">👁️‍🗨️</div>
+        <div class="torso"></div>
+        <div class="arm" style="right:-30px; transform:rotate(-20deg);"></div>
+    </div>
+
+    <div id="krishanu" class="character">
+        <div class="name-label">KRISHANU</div>
+        <div class="head">😎</div>
+        <div class="torso"></div>
+        <div class="arm" style="left:-30px; transform:rotate(200deg);"></div>
+    </div>
+
+</div>
+
+</body>
+</html>
